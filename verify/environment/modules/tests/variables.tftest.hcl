@@ -2,7 +2,7 @@
 run "assert_mandatory_valueables" {
   command = plan
   expect_failures = [
-    var.namespace, var.windows-password, var.offer, var.publisher, var.sku
+    var.namespace, var.windows-password, var.vm_size, var.offer, var.publisher, var.sku
   ]
 }
 
@@ -16,12 +16,13 @@ run "fail_when_any_of_mandatory_valueables_is_incorrect" {
   variables {
     namespace           = "invalid-ent-23H2"
     windows-password    = "0123456789"
+    vm_size             = "NonStandardsize"
     offer               = "Invalid"
     publisher           = "NotExist"
     sku                 = "Invalidsku"
   }
   expect_failures = [
-    var.namespace, var.windows-password, var.offer, var.publisher, var.sku
+    var.namespace, var.windows-password, var.vm_size, var.offer, var.publisher, var.sku
   ]
 }
 

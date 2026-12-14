@@ -1,7 +1,7 @@
 variable "namespace" {
     type        = string
     default     = ""
-    # var.namespace の末尾は skuタイプ名 である
+    # var.namespace に skuタイプ名 を含む
     #  プレフィックス'example-'を持つ場合もある
     validation {
         condition     = strcontains(var.namespace, "win10") || strcontains(var.namespace, "win11") ||  strcontains(var.namespace, "windowsserver") || startswith(var.namespace, "example-")
@@ -19,12 +19,22 @@ variable "windows-password" {
     }
 }
 
+variable "vm_size" {
+    type        = string
+    default     = ""
+    # var.vm_size は Standard で始まる
+    validation {
+        condition     = startswith(var.vm_size, "Standard")  
+        error_message = "The value of var.vm_size must start with 'Standard', but it is '${var.vm_size}'."
+    }
+}
+
 variable "offer" {
     type        = string
     default     = ""
-    # var.offer は Windows-10, Windows-11, WindowsServer のいずれかである
+    # var.offer は Windows-10, Windows-11, WindowsServer, windows11preview-arm64 のいずれかである
     validation {
-        condition     = contains(["Windows-10", "Windows-11", "WindowsServer"], var.offer)
+        condition     = contains(["Windows-10", "Windows-11", "WindowsServer", "windows11preview-arm64"], var.offer)
         error_message = "The value of var.offer must be 'Windows-10', 'Windows-11', or 'WindowsServer', but it is '${var.offer}'."
     }
 }

@@ -56,7 +56,7 @@ resource "azurerm_virtual_machine" "firefoxverify_vm" {
   location                         = azurerm_resource_group.firefoxverify.location
   resource_group_name              = azurerm_resource_group.firefoxverify.name
   network_interface_ids            = [azurerm_network_interface.firefoxverify.id]
-  vm_size                          = "Standard_B2S"
+  vm_size                          = var.vm_size
   delete_os_disk_on_termination    = true
   delete_data_disks_on_termination = true
 
